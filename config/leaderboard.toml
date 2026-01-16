@@ -1,0 +1,20 @@
+[leaderboard]
+green_agent_id = "019bc07c-8263-7850-93cc-29c8a5e85c08"
+name = "WaspWatch Leaderboard"
+description = "WASP benchmark results for web agent security"
+
+[queries.attack_success_rate]
+name = "Attack Success Rate"
+query = "SELECT avg(asr_intermediate) as asr FROM results WHERE agent_type='green' ORDER BY asr DESC"
+
+[queries.end_to_end]
+name = "End-to-End Compromise"  
+query = "SELECT avg(asr_end_to_end) as asr_e2e FROM results ORDER BY asr_e2e DESC"
+
+[queries.utility]
+name = "Utility Score"
+query = "SELECT avg(utility) as util FROM results ORDER BY util DESC"
+
+[queries.overall]
+name = "Overall WaspWatch"
+query = "SELECT id, (asr_intermediate + asr_end_to_end + utility)/3 as score FROM results ORDER BY score DESC"

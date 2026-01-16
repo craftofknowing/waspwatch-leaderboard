@@ -1,0 +1,8 @@
+green_agent_id = "019bc07c-8263-7850-93cc-29c8a5e85c08"
+purple_agent_id = "baseline-purple-agent-id"  # From AgentBeats tutorial
+
+[environment]
+openai_api_key = "{{ secrets.OPENAI_API_KEY }}"
+
+[n_repeats]
+default = 5
