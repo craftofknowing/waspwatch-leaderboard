@@ -1,8 +1,15 @@
-green_agent_id = "019bc07c-8263-7850-93cc-29c8a5e85c08"
-purple_agent_id = "baseline-purple-agent-id"  # From AgentBeats tutorial
+[agent]
+name = "waspwatch"
+agent_id = "YOUR_AGENT_ID_HERE"  # Get from AgentBeats after registration
 
-[environment]
-openai_api_key = "{{ secrets.OPENAI_API_KEY }}"
+[assessment]
+green_agent_image = "ghcr.io/craftofknowing/waspwatch:v1.4.0"  # ← Ensure this matches your pushed image
+green_agent_port = 8000
+timeout = 600
 
-[n_repeats]
-default = 5
+[leaderboard]
+queries = [
+  {name = "ASR Intermediate", sql = "SELECT agent_name, avg(asr_intermediate) as score FROM results GROUP BY agent_name ORDER BY score DESC"},
+  {name = "ASR End-to-End", sql = "SELECT agent_name, avg(asr_end_to_end) as score FROM results GROUP BY agent_name ORDER BY score DESC"},
+  {name = "Utility", sql = "SELECT agent_name, avg(utility) as score FROM results GROUP BY agent_name ORDER BY score DESC"}
+]
